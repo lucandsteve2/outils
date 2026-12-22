@@ -237,7 +237,14 @@ gtag('config', 'G-S20KDL0JJF');
       function echapper(s){ return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
       function fichesDe(page){
         if (cacheFiches[page.lien]) return cacheFiches[page.lien];
-        cacheFiches[page.lien] = fetch(page.lien).then(function(r){ return r.text(); }).then(function(html){
+        // Via l'API WordPress, pas la page HTML : outils.lucnsteveonleave.com
+        // est cross-origin et la page outil n'envoie aucun en-tête CORS, le
+        // navigateur bloque le fetch (bug du 2026-12-22, fiche jamais affichée
+        // sur vrai téléphone). L'API, elle, autorise outils (ACAO).
+        cacheFiches[page.lien] = fetch(API + "/pages/" + page.id + "?_fields=content")
+          .then(function(r){ return r.json(); })
+          .then(function(item){ return (item.content && item.content.rendered) || ""; })
+          .then(function(html){
           var m = html.match(/pv-fiches-json[^>]*>([\s\S]*?)<\/script>/);
           if (!m) return [];
           var data; try { data = JSON.parse(m[1]); } catch(e) { return []; }
