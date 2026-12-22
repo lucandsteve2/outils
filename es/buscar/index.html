@@ -210,8 +210,59 @@ gtag('config', 'G-S20KDL0JJF');
               fusion.push(connue || e);
             });
             afficher(fusion);
+            expandreFiches(fusion, mots, monJeton, q);
           });
         }, 350);
+      }
+
+      // Fiches des outils « À venir » : quand un résultat est une page outil,
+      // on lit son bloc pv-fiches-json (à jour à chaque refresh) et on ajoute
+      // les fiches correspondantes en liens directs ?fiche=<cle>, bornées :
+      // 6 pages outil expandues max, 3 fiches par page, 12 au total.
+      var cacheFiches = {};
+      function estOutil(lien){
+        return /\/(a-venir|coming-up|upcoming-events-in|upcoming-events-toronto|proximos-eventos-en|proximos-eventos-toronto)/.test(lien);
+      }
+      function echapper(s){ return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function fichesDe(page){
+        if (cacheFiches[page.lien]) return cacheFiches[page.lien];
+        cacheFiches[page.lien] = fetch(page.lien).then(function(r){ return r.text(); }).then(function(html){
+          var m = html.match(/pv-fiches-json[^>]*>([\s\S]*?)<\/script>/);
+          if (!m) return [];
+          var data; try { data = JSON.parse(m[1]); } catch(e) { return []; }
+          return Object.keys(data).map(function(cle){
+            var f = data[cle] || {};
+            return { cle: cle, titre: f.titre || cle, dates: f.dates || "", lieu: f.lieu || "",
+                     desc: f.desc || "", photo: f.photo || "",
+                     cherche: norme((f.titre || "") + " " + (f.desc || "") + " " + (f.lieu || "") + " " + ((f.badges || []).join(" "))) };
+          });
+        }).catch(function(){ return []; });
+        return cacheFiches[page.lien];
+      }
+      function expandreFiches(fusion, mots, monJeton, q){
+        var outils = fusion.filter(function(e){ return estOutil(e.lien); }).slice(0, 6);
+        if (!outils.length) return;
+        Promise.all(outils.map(function(page){
+          return fichesDe(page).then(function(fiches){
+            return fiches.filter(function(f){ return mots.every(function(m){ return f.cherche.indexOf(m) >= 0; }); })
+              .slice(0, 3).map(function(f){
+                return { titre: echapper(f.titre), lien: page.lien + "?fiche=" + encodeURIComponent(f.cle),
+                         img: f.photo || page.img,
+                         extrait: echapper([f.dates, f.lieu].filter(Boolean).join(" · ") + (f.desc ? " — " + f.desc : "")),
+                         fiche: true, pageLien: page.lien };
+              });
+          });
+        })).then(function(listes){
+          if (monJeton !== jeton || norme(champ.value.trim()) !== q) return;
+          var fiches = [].concat.apply([], listes).slice(0, 12);
+          if (!fiches.length) return;
+          var sortie = [];
+          fusion.forEach(function(e){
+            fiches.filter(function(f){ return f.pageLien === e.lien; }).forEach(function(f){ sortie.push(f); });
+            sortie.push(e);
+          });
+          afficher(sortie);
+        });
       }
       champ.addEventListener("input", chercher);
     </script>
