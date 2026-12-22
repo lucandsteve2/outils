@@ -1,0 +1,412 @@
+<style>
+.tta-wrap { position: fixed; left: 16px; bottom: 16px; z-index: 99980; pointer-events: none; font-family: Verdana, sans-serif; }
+#ttaBtn { pointer-events: auto; display: flex; align-items: center; gap: 8px; background: #0b4f6c; color: #fff; border: 0; border-radius: 999px; padding: 12px 18px; font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.3); animation: ttaAnneau 2.8s ease-out infinite, ttaGigot 9s ease-in-out infinite; transform-origin: center; }
+.tta-cible { display: inline-flex; animation: ttaPop 5s ease-in-out infinite; }
+.tta-cible .tta-onde { transform-box: fill-box; transform-origin: center; animation: ttaSonar 3.6s ease-out infinite; }
+@keyframes ttaAnneau { 0% { box-shadow: 0 4px 14px rgba(0,0,0,.3), 0 0 0 0 rgba(11,79,108,.45); } 70% { box-shadow: 0 4px 14px rgba(0,0,0,.3), 0 0 0 15px rgba(11,79,108,0); } 100% { box-shadow: 0 4px 14px rgba(0,0,0,.3), 0 0 0 0 rgba(11,79,108,0); } }
+@keyframes ttaGigot { 0%, 88%, 100% { transform: rotate(0deg); } 90% { transform: rotate(-3deg); } 92% { transform: rotate(3deg); } 94% { transform: rotate(-2deg); } 96% { transform: rotate(1deg); } 98% { transform: rotate(0deg); } }
+@keyframes ttaSonar { 0% { transform: scale(.5); opacity: .85; } 70% { transform: scale(1.6); opacity: 0; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes ttaPop { 0%, 84%, 100% { transform: scale(1); } 88% { transform: scale(1.22); } 92% { transform: scale(.95); } 96% { transform: scale(1.06); } }
+.tta-calme #ttaBtn, .tta-calme .tta-cible, .tta-calme .tta-onde { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { #ttaBtn, .tta-cible, .tta-cible .tta-onde { animation: none; } }
+#ttaModal { display: none; position: fixed; inset: 0; z-index: 99995; background: rgba(10,30,28,.55); }
+#ttaModal.tta-ouvert { display: block; }
+.tta-fenetre { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 88%; max-width: 430px; max-height: 92%; overflow: auto; background: #fff; border-radius: 14px; padding: 20px; box-sizing: border-box; color: #17323c; font-family: Verdana, sans-serif; }
+.tta-entete { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.tta-mention { margin: 0 0 2px; font-size: 10.5px; font-weight: 700; letter-spacing: .6px; color: #0b4f6c; }
+.tta-titre { margin: 0; font-size: 18px; font-weight: 800; color: #0b3d3a; }
+#ttaFermer { background: #eef4f2; border: 0; border-radius: 50%; width: 30px; height: 30px; font-size: 14px; cursor: pointer; color: #0b3d3a; font-weight: 800; flex: none; }
+.tta-cadrage { margin: 8px 0 2px; font-size: 12.5px; color: #3d5a63; }
+.tta-q { margin: 14px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .5px; color: #0b4f6c; }
+.tta-pastilles { display: flex; flex-wrap: wrap; gap: 6px; }
+.tta-pastille { border: 1.5px solid #0b4f6c; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; background: #fff; color: #0b4f6c; font-family: Verdana, sans-serif; }
+.tta-pastille.tta-sel { background: #0b4f6c; color: #fff; }
+#ttaGo { margin-top: 16px; background: #0b4f6c; color: #fff; border: 0; border-radius: 8px; padding: 11px 18px; font-size: 14px; font-weight: 800; cursor: pointer; width: 100%; font-family: Verdana, sans-serif; }
+.tta-res-titre { margin: 14px 0 10px; font-size: 13px; font-weight: 800; color: #0b3d3a; }
+.tta-carte { background: #f7faf8; border-left: 4px solid #0b4f6c; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.tta-carte-nom { margin: 0 0 2px; font-size: 14px; font-weight: 800; }
+.tta-carte-nom a { color: #0b4f6c; text-decoration: none; }
+.tta-carte-desc { margin: 0 0 5px; font-size: 12px; line-height: 1.5; color: #3d5a63; }
+.tta-prix { display: inline-block; background: #e3efe9; color: #0b3d3a; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 9px; }
+.tta-lien { font-size: 12px; font-weight: 800; color: #0b4f6c; text-decoration: none; }
+.tta-pied { margin: 10px 0 0; font-size: 12.5px; }
+.tta-pied a { color: #0b4f6c; font-weight: 800; text-decoration: none; }
+.tta-even { margin: 0 0 8px; font-size: 12.5px; line-height: 1.45; }
+.tta-even a { color: #0b4f6c; font-weight: 800; text-decoration: none; }
+.tta-even-date { color: #3d5a63; font-size: 11.5px; }
+.tta-chargement { font-size: 12px; color: #3d5a63; margin: 10px 0 0; }
+@media (max-width: 560px) { .tta-fenetre { width: 94%; max-height: 94%; } .tta-wrap { left: 12px; bottom: 12px; } #ttaBtn { padding: 11px 15px; font-size: 13px; } }
+</style>
+<div class="tta-wrap" id="ttaWrap">
+  <button id="ttaBtn" type="button">
+    <span class="tta-cible"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle class="tta-onde" cx="12" cy="12" r="9" fill="none" stroke="#7fd1c0" stroke-width="2"/><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="#ff7a6b"/></svg></span>
+    <span id="ttaBtnTxt"></span>
+  </button>
+</div>
+<div id="ttaModal" role="dialog" aria-modal="true">
+  <div class="tta-fenetre">
+    <div class="tta-entete">
+      <div>
+        <p class="tta-mention" id="ttaMention"></p>
+        <p class="tta-titre" id="ttaTitre"></p>
+      </div>
+      <button id="ttaFermer" type="button">✕</button>
+    </div>
+    <p class="tta-cadrage" id="ttaCadrage"></p>
+    <p class="tta-q" id="ttaQ1"></p>
+    <div class="tta-pastilles" id="ttaVilles"></div>
+    <p class="tta-q" id="ttaQ2"></p>
+    <div class="tta-pastilles" id="ttaEnvies"></div>
+    <p class="tta-q" id="ttaQ3"></p>
+    <div class="tta-pastilles" id="ttaBudgets"></div>
+    <button id="ttaGo" type="button"></button>
+    <div id="ttaRes"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var TEXTES = {
+    fr: { bouton: 'Trouve tes activités', mention: "Luc 'n' Steve te suggèrent", titre: 'Trouve tes activités', cadrage: 'Des idées sélectionnées à partir des avis de voyageurs.', q1: '1 · Tu vas où ?', q2: '2 · Tu as envie de quoi ?', q3: '3 · Ton budget ?', go: 'Voir mes activités', pourToi: 'Pour toi à ', lien: 'Voir le guide →', fermer: 'Fermer', suffixe: ' :', avenir: '📅 Événements à venir à ', reserver: '🎟️ Activités à réserver à ', prochainement: '📅 Prochainement à ', reserverTitre: '🎟️ À réserver à ', tagReserver: '🎟️ À réserver', toutCalendrier: 'Tout le calendrier →', toutVoir: 'Tout voir →', chargement: 'Un instant…',
+      villes: { pv: 'Puerto Vallarta', gdl: 'Guadalajara', mer: 'Mérida', qc: 'Québec', tor: 'Toronto' },
+      envies: { mer: 'Mer et plage', culture: 'Culture et histoire', bouffe: 'Bouffe et saveurs', pleinair: 'Plein air et aventure', sorties: 'Sorties et spectacles' },
+      budgets: { '0': 'Gratuit', '1': 'Petit prix', '2': 'Ça vaut le coup', 'x': 'Peu importe' } },
+    en: { bouton: 'Find your activities', mention: "Luc 'n' Steve suggest", titre: 'Find your activities', cadrage: 'Ideas selected from traveller reviews.', q1: '1 · Where are you headed?', q2: '2 · What are you in the mood for?', q3: '3 · Your budget?', go: 'Show my activities', pourToi: 'For you in ', lien: 'See the guide →', fermer: 'Close', suffixe: ':', avenir: '📅 Upcoming events in ', reserver: '🎟️ Bookable activities in ', prochainement: '📅 Coming up in ', reserverTitre: '🎟️ Worth booking in ', tagReserver: '🎟️ Bookable', toutCalendrier: 'Full calendar →', toutVoir: 'See all →', chargement: 'One moment…',
+      villes: { pv: 'Puerto Vallarta', gdl: 'Guadalajara', mer: 'Mérida', qc: 'Quebec City', tor: 'Toronto' },
+      envies: { mer: 'Sea and beach', culture: 'Culture and history', bouffe: 'Food and flavours', pleinair: 'Outdoors and adventure', sorties: 'Nights out and shows' },
+      budgets: { '0': 'Free', '1': 'Budget-friendly', '2': 'Worth the splurge', 'x': 'Any budget' } },
+    es: { bouton: 'Encuentra tus actividades', mention: "Luc 'n' Steve te sugieren", titre: 'Encuentra tus actividades', cadrage: 'Ideas seleccionadas a partir de reseñas de viajeros.', q1: '1 · ¿A dónde vas?', q2: '2 · ¿Qué te apetece?', q3: '3 · ¿Tu presupuesto?', go: 'Ver mis actividades', pourToi: 'Para ti en ', lien: 'Ver la guía →', fermer: 'Cerrar', suffixe: ':', avenir: '📅 Próximos eventos en ', reserver: '🎟️ Actividades para reservar en ', prochainement: '📅 Próximamente en ', reserverTitre: '🎟️ Para reservar en ', tagReserver: '🎟️ Para reservar', toutCalendrier: 'Calendario completo →', toutVoir: 'Ver todo →', chargement: 'Un momento…',
+      villes: { pv: 'Puerto Vallarta', gdl: 'Guadalajara', mer: 'Mérida', qc: 'Quebec', tor: 'Toronto' },
+      envies: { mer: 'Mar y playa', culture: 'Cultura e historia', bouffe: 'Comida y sabores', pleinair: 'Aire libre y aventura', sorties: 'Salidas y espectáculos' },
+      budgets: { '0': 'Gratis', '1': 'Precio bajo', '2': 'Vale la pena', 'x': 'No importa' } }
+  };
+  var GUIDES = {
+    pv: { fr: 'https://lucnsteveonleave.com/top-activites-puerto-vallarta/', en: 'https://lucnsteveonleave.com/en/top-puerto-vallarta-activities/', es: 'https://lucnsteveonleave.com/es/actividades-en-puerto-vallarta/' },
+    gdl: { fr: 'https://lucnsteveonleave.com/top-activites-guadalajara/', en: 'https://lucnsteveonleave.com/en/top-guadalajara-activities/', es: 'https://lucnsteveonleave.com/es/actividades-en-guadalajara/' },
+    mer: { fr: 'https://lucnsteveonleave.com/top-activites-merida/', en: 'https://lucnsteveonleave.com/en/top-merida-activities/', es: 'https://lucnsteveonleave.com/es/actividades-en-merida/' },
+    qc: { fr: 'https://lucnsteveonleave.com/top-activites-quebec/', en: 'https://lucnsteveonleave.com/en/top-quebec-city-activities/', es: 'https://lucnsteveonleave.com/es/actividades-en-quebec/' },
+    tor: { fr: 'https://lucnsteveonleave.com/top-activites-toronto/', en: 'https://lucnsteveonleave.com/en/top-toronto-activities/', es: 'https://lucnsteveonleave.com/es/actividades-en-toronto/' }
+  };
+  var AVENIR = {
+    pv: { fr: 'https://lucnsteveonleave.com/a-venir-a-puerto-vallarta/', en: 'https://lucnsteveonleave.com/en/coming-up-in-puerto-vallarta/', es: 'https://lucnsteveonleave.com/es/proximos-eventos-en-puerto-vallarta/' },
+    gdl: { fr: 'https://lucnsteveonleave.com/a-venir-a-guadalajara/', en: 'https://lucnsteveonleave.com/en/coming-up-in-guadalajara/', es: 'https://lucnsteveonleave.com/es/proximos-eventos-en-guadalajara/' },
+    mer: { fr: 'https://lucnsteveonleave.com/a-venir-a-merida/', en: 'https://lucnsteveonleave.com/en/coming-up-in-merida/', es: 'https://lucnsteveonleave.com/es/proximos-eventos-en-merida/' },
+    qc: { fr: 'https://lucnsteveonleave.com/a-venir-au-quebec/', en: 'https://lucnsteveonleave.com/en/upcoming-events-in-quebec/', es: 'https://lucnsteveonleave.com/es/proximos-eventos-en-quebec/' },
+    tor: { fr: 'https://lucnsteveonleave.com/a-venir-a-toronto/', en: 'https://lucnsteveonleave.com/en/coming-up-in-toronto/', es: 'https://lucnsteveonleave.com/es/proximos-eventos-en-toronto/' }
+  };
+  var PAGES_AVENIR = {"pv": {"fr": ["https://lucnsteveonleave.com/a-venir-a-puerto-vallarta/"], "en": ["https://lucnsteveonleave.com/en/coming-up-in-puerto-vallarta/"], "es": ["https://lucnsteveonleave.com/es/proximos-eventos-en-puerto-vallarta/"]}, "gdl": {"fr": ["https://lucnsteveonleave.com/a-venir-a-guadalajara/"], "en": ["https://lucnsteveonleave.com/en/coming-up-in-guadalajara/"], "es": ["https://lucnsteveonleave.com/es/proximos-eventos-en-guadalajara/"]}, "mer": {"fr": ["https://lucnsteveonleave.com/a-venir-a-merida/"], "en": ["https://lucnsteveonleave.com/en/coming-up-in-merida/"], "es": ["https://lucnsteveonleave.com/es/proximos-eventos-en-merida/"]}, "qc": {"fr": ["https://lucnsteveonleave.com/a-venir-au-quebec/", "https://lucnsteveonleave.com/a-venir-montreal-centre-ville/", "https://lucnsteveonleave.com/a-venir-montreal-vieux-montreal/", "https://lucnsteveonleave.com/a-venir-montreal-griffintown/", "https://lucnsteveonleave.com/a-venir-montreal-autres-secteurs/", "https://lucnsteveonleave.com/a-venir-montreal-plateau/", "https://lucnsteveonleave.com/a-venir-montreal-rive-sud/", "https://lucnsteveonleave.com/a-venir-montreal-hochelaga/", "https://lucnsteveonleave.com/a-venir-montreal/"], "en": ["https://lucnsteveonleave.com/en/upcoming-events-in-quebec/", "https://lucnsteveonleave.com/en/upcoming-events-in-montreal-downtown/", "https://lucnsteveonleave.com/en/upcoming-events-in-montreal-old-montreal/", "https://lucnsteveonleave.com/en/upcoming-events-in-montreal-griffintown/", "https://lucnsteveonleave.com/en/upcoming-events-in-montreal-other-areas/", "https://lucnsteveonleave.com/en/upcoming-events-in-montreal-plateau/", "https://lucnsteveonleave.com/en/upcoming-events-in-montreal-south-shore/", "https://lucnsteveonleave.com/en/upcoming-events-in-montreal-hochelaga/", "https://lucnsteveonleave.com/en/upcoming-events-in-montreal/"], "es": ["https://lucnsteveonleave.com/es/proximos-eventos-en-quebec/", "https://lucnsteveonleave.com/es/proximos-eventos-en-montreal-centro/", "https://lucnsteveonleave.com/es/proximos-eventos-en-montreal-viejo/", "https://lucnsteveonleave.com/es/proximos-eventos-en-montreal-griffintown/", "https://lucnsteveonleave.com/es/proximos-eventos-en-montreal-otros-sectores/", "https://lucnsteveonleave.com/es/proximos-eventos-en-montreal-plateau/", "https://lucnsteveonleave.com/es/proximos-eventos-en-montreal-ribera-sur/", "https://lucnsteveonleave.com/es/proximos-eventos-en-montreal-hochelaga/", "https://lucnsteveonleave.com/es/proximos-eventos-en-montreal/"]}, "tor": {"fr": ["https://lucnsteveonleave.com/a-venir-a-toronto/", "https://lucnsteveonleave.com/a-venir-toronto-couronne/", "https://lucnsteveonleave.com/a-venir-toronto-ouest-est/"], "en": ["https://lucnsteveonleave.com/en/coming-up-in-toronto/", "https://lucnsteveonleave.com/en/coming-up-toronto-inner-suburbs/", "https://lucnsteveonleave.com/en/coming-up-toronto-west-east/"], "es": ["https://lucnsteveonleave.com/es/proximos-eventos-en-toronto/", "https://lucnsteveonleave.com/es/proximos-eventos-toronto-periferia/", "https://lucnsteveonleave.com/es/proximos-eventos-toronto-oeste-este/"]}};
+  var RESERVER = {
+    qc: { fr: 'https://lucnsteveonleave.com/quoi-faire-a-quebec-et-levis/', en: 'https://lucnsteveonleave.com/en/things-to-do-in-quebec-city-and-levis/', es: 'https://lucnsteveonleave.com/es/que-hacer-en-quebec-y-levis/' },
+    tor: { fr: 'https://lucnsteveonleave.com/quoi-faire-a-toronto/', en: 'https://lucnsteveonleave.com/en/things-to-do-in-toronto/', es: 'https://lucnsteveonleave.com/es/que-hacer-en-toronto/' }
+  };
+  var FILTRES = {"classes": {"culture": ["c-histoire", "c-culture", "c-culture-et-patrimoine-quebecois", "c-arts-numeriques", "c-arts-decoratifs-visuels", "c-litterature-et-poesie", "c-musees", "c-arts", "c-visites"], "bouffe": ["c-cuisine"], "pleinair": ["c-sports-et-plein-air", "c-sports", "c-nature"], "sorties": ["c-musique", "c-chanson", "c-danse", "c-cinema", "c-spectacles", "c-theatre"], "mer": []}, "badges": {"fr": {"culture": ["Art", "Culture", "Livres", "Histoire", "Musée", "Arts et expositions", "Arts décoratifs / visuels", "Arts numériques", "Littérature", "Littérature et poésie", "Grande exposition", "Expérience multimédia / immersive", "Culture et patrimoine québécois", "Design", "Sculpture", "Artisanat", "Conférences", "Visite guidée", "Industrie, sciences et technologies", "Fine crafts"], "bouffe": ["Gastronomie", "Marché", "Marché de Noël", "Marché fermier", "Cuisine et gastronomie", "Gastronomie et plaisirs gourmands"], "pleinair": ["Nature", "Plein air", "Excursion", "Course", "Sport", "Sports", "Sports et plein air", "Manifestation sportive", "Concours / tournoi", "Environnement", "Balade", "Ballades"], "sorties": ["Fête", "Fête de village", "Fête religieuse", "Festival", "Cinéma", "Concert", "Spectacle", "Musique", "Concert, spectacle", "Chanson", "Danse", "Théâtre", "Humour", "Ballet", "Comédie musicale", "Pop", "Rock", "Rock alternatif", "Symphonique", "Trova", "Trova yucatèque", "Bachata", "Hommage", "Musique classique", "Musique chrétienne", "Noël", "Fête populaire", "Défilé / parade", "Fêtes", "Charrería"], "mer": []}, "en": {"culture": ["Art", "Culture", "Books", "History", "Museum", "Arts/Exhibits", "Decorative / visual arts", "Digital arts", "Literary", "Literature and poetry", "Major exhibition", "Multimedia / immersive experience", "Québec culture and heritage", "Design", "Sculpture", "Artisan", "Talks", "Tour", "Industry, science and technology", "Cultural"], "bouffe": ["Food", "Market", "Christmas market", "Farmers' Market", "Food/Culinary", "Food and gourmet pleasures"], "pleinair": ["Nature", "Outdoors", "Day trip", "Race", "Running", "Sports", "Contest / tournament", "Environmental", "Ballad", "Ballads"], "sorties": ["Party", "Village festival", "Religious festival", "Festival", "Cinema", "Film", "Concert", "Show", "Music", "Song", "Dance", "Theatre", "Comedy", "Ballet", "Musical theatre", "Pop", "Rock", "Alternative rock", "Symphonic", "Trova", "Yucatecan trova", "Bachata", "Tribute", "Classical music", "Christian music", "Christmas", "Community festival", "Parade", "Celebration", "Celebrations", "Live Performances", "Charrería"], "mer": []}, "es": {"culture": ["Arte", "Cultura", "Libros", "Historia", "Museo", "Artes y exposiciones", "Artes decorativas / visuales", "Artes digitales", "Literatura", "Literatura y poesía", "Gran exposición", "Experiencia multimedia / inmersiva", "Cultura y patrimonio quebequense", "Diseño", "Escultura", "Artesanía", "Charlas", "Visita guiada", "Industria, ciencia y tecnología"], "bouffe": ["Gastronomía", "Mercado", "Mercado agrícola", "Cocina y gastronomía", "Gastronomía y placeres gourmet"], "pleinair": ["Naturaleza", "Al aire libre", "Excursión", "Carrera", "Deporte", "Deportes", "Concurso / torneo", "Medio ambiente", "Balada", "Baladas"], "sorties": ["Fiesta", "Fiesta de pueblo", "Fiesta religiosa", "Festival", "Cine", "Concierto", "Espectáculo", "Música", "Canción", "Danza", "Teatro", "Humor", "Ballet", "Teatro musical", "Pop", "Rock", "Rock alternativo", "Sinfónico", "Trova", "Trova yucateca", "Bachata", "Homenaje", "Música clásica", "Música cristiana", "Navidad", "Fiesta popular", "Desfile", "Fiestas", "Charrería"], "mer": []}}, "mots": {"fr": {"mer": ["plage", "mer ", "bateau", "croisière", "voile", "île", "plongée", "snorkel", "catamaran", "pêche", "tortue", "baleine"], "culture": ["musée", "histoire", "exposition", "patrimoine", "livre", "conférence", "visite guidée", "art "], "bouffe": ["gastronom", "marché", "cuisine", "tacos", "bière", "vin ", "food"], "pleinair": ["nature", "randonnée", "course", "marathon", "vélo", "sport", "parc", "jardin", "plein air", "lucha libre"], "sorties": ["concert", "festival", "fête", "musique", "cinéma", "spectacle", "danse", "théâtre", "humour", "ballet", "lucha libre", "noël"]}, "en": {"mer": ["beach", "sea ", "boat", "cruise", "sail", "island", "diving", "snorkel", "catamaran", "fishing", "turtle", "whale"], "culture": ["museum", "history", "exhibit", "heritage", "book", "talk", "guided tour", "art "], "bouffe": ["gastronom", "market", "food", "tacos", "beer", "wine", "culinary"], "pleinair": ["nature", "hiking", "race", "marathon", "bike", "sport", "park", "garden", "outdoor", "lucha libre"], "sorties": ["concert", "festival", "party", "music", "film", "show", "dance", "theatre", "comedy", "ballet", "lucha libre", "christmas"]}, "es": {"mer": ["playa", "mar ", "barco", "crucero", "vela", "isla", "buceo", "snorkel", "catamarán", "pesca", "tortuga", "ballena"], "culture": ["museo", "historia", "exposición", "patrimonio", "libro", "charla", "visita guiada", "arte"], "bouffe": ["gastronom", "mercado", "cocina", "tacos", "cerveza", "vino", "comida"], "pleinair": ["naturaleza", "senderismo", "carrera", "maratón", "bici", "deporte", "parque", "jardín", "aire libre", "lucha libre"], "sorties": ["concierto", "festival", "fiesta", "música", "cine", "espectáculo", "danza", "teatro", "humor", "ballet", "lucha libre", "navidad"]}}, "gratuits": ["Gratuit", "Free", "Gratis", "Gratuito", "Entrada gratuita", "Entrée gratuite", "Free entry"]};
+  var ACTS = [{"ville": "pv", "envie": "culture", "budget": 0, "nom": {"fr": "Flâner sur le Malecón et la jetée Los Muertos", "en": "Stroll the Malecón and the Los Muertos Pier", "es": "Pasear por el Malecón y el muelle de Los Muertos"}, "desc": {"fr": "La balade signature de Puerto Vallarta : sculptures, artistes de rue et coucher de soleil sur la baie.", "en": "Puerto Vallarta's signature stroll: sculptures, street performers and sunset over the bay.", "es": "El paseo emblemático de Puerto Vallarta: esculturas, artistas callejeros y atardecer sobre la bahía."}, "ancre": {"fr": "Flâner sur le Malecón et la jetée Los Muertos", "en": "Stroll the Malecón and the Los Muertos Pier", "es": "Pasear por el Malecón y el muelle de Los Muertos"}}, {"ville": "pv", "envie": "mer", "budget": 2, "nom": {"fr": "Les îles Marietas et la Plage cachée", "en": "The Marietas Islands and the Hidden Beach", "es": "Las islas Marietas y la Playa Escondida"}, "desc": {"fr": "Excursion en bateau vers les îles, baignade et la fameuse plage cachée dans un cratère.", "en": "A boat trip to the islands, swimming and the famous beach hidden inside a crater.", "es": "Excursión en barco a las islas, baño y la famosa playa escondida en un cráter."}, "ancre": {"fr": "Découvrir les îles Marietas et la Plage cachée", "en": "Discover the Marietas Islands and the Hidden Beach", "es": "Descubrir las islas Marietas y la Playa Escondida"}}, {"ville": "pv", "envie": "pleinair", "budget": 1, "nom": {"fr": "Le Jardin botanique de Vallarta", "en": "The Vallarta Botanical Gardens", "es": "El Jardín Botánico de Vallarta"}, "desc": {"fr": "Des jardins luxuriants au bord de la rivière, à une demi-heure au sud de la ville.", "en": "Lush gardens by the river, about half an hour south of town.", "es": "Jardines exuberantes junto al río, a media hora al sur de la ciudad."}, "ancre": {"fr": "Se perdre au Jardin botanique de Vallarta", "en": "Get lost in the Vallarta Botanical Gardens", "es": "Perderse en el Jardín Botánico de Vallarta"}}, {"ville": "pv", "envie": "bouffe", "budget": 2, "nom": {"fr": "Food tour dans le vieux Vallarta", "en": "Food tour through Old Vallarta", "es": "Tour gastronómico por el viejo Vallarta"}, "desc": {"fr": "Les meilleures tables du vieux Vallarta, tacos en tête, en petit groupe guidé.", "en": "The best tables of Old Vallarta, tacos first, in a small guided group.", "es": "Las mejores mesas del viejo Vallarta, tacos primero, en grupo guiado pequeño."}, "ancre": {"fr": "Manger le vieux Vallarta en food tour", "en": "Eat your way through Old Vallarta on a food tour", "es": "Comerse el viejo Vallarta en un tour gastronómico"}}, {"ville": "pv", "envie": "pleinair", "budget": 2, "nom": {"fr": "Tyrolienne au-dessus de la Sierra", "en": "Zipline over the Sierra", "es": "Tirolesa sobre la Sierra"}, "desc": {"fr": "Des lignes rapides au-dessus de la canopée de la Sierra Madre, frissons compris.", "en": "Fast lines above the Sierra Madre canopy, thrills included.", "es": "Tirolesas rápidas sobre la copa de la Sierra Madre, emoción incluida."}, "ancre": {"fr": "Voler en tyrolienne au-dessus de la Sierra", "en": "Fly on a zipline over the Sierra", "es": "Volar en tirolesa sobre la Sierra"}}, {"ville": "gdl", "envie": "culture", "budget": 0, "nom": {"fr": "Flâner dans le centre historique", "en": "Stroll the historic centre", "es": "Pasear por el centro histórico"}, "desc": {"fr": "Cathédrale, places et palais : le cœur colonial de Guadalajara, à pied.", "en": "Cathedral, plazas and palaces: Guadalajara's colonial heart, on foot.", "es": "Catedral, plazas y palacios: el corazón colonial de Guadalajara, a pie."}, "ancre": {"fr": "Flâner dans le centre historique", "en": "Stroll the historic centre", "es": "Pasear por el centro histórico"}}, {"ville": "gdl", "envie": "culture", "budget": 1, "nom": {"fr": "Les fresques de l'Hospicio Cabañas", "en": "The Cabañas frescoes", "es": "Los frescos del Hospicio Cabañas"}, "desc": {"fr": "Les fresques monumentales d'Orozco dans un hospice classé à l'UNESCO.", "en": "Orozco's monumental frescoes in a UNESCO-listed hospice.", "es": "Los frescos monumentales de Orozco en un hospicio Patrimonio de la UNESCO."}, "ancre": {"fr": "Lever les yeux aux fresques de Cabañas", "en": "Look up at the Cabañas frescoes", "es": "Levantar la vista a los frescos de Cabañas"}}, {"ville": "gdl", "envie": "bouffe", "budget": 2, "nom": {"fr": "Tequila et Amatitán", "en": "Tequila and Amatitán", "es": "Tequila y Amatitán"}, "desc": {"fr": "Distilleries et champs d'agaves dans le village qui a donné son nom à la boisson.", "en": "Distilleries and agave fields in the village that gave the drink its name.", "es": "Destilerías y campos de agave en el pueblo que dio nombre a la bebida."}, "ancre": {"fr": "Siroter l’histoire à Tequila et Amatitán", "en": "Sip history in Tequila and Amatitán", "es": "Saborear la historia en Tequila y Amatitán"}}, {"ville": "gdl", "envie": "pleinair", "budget": 1, "nom": {"fr": "Le lac Chapala et Ajijic", "en": "Lake Chapala and Ajijic", "es": "El lago de Chapala y Ajijic"}, "desc": {"fr": "Le plus grand lac du Mexique, sa promenade et le village d'artistes d'Ajijic.", "en": "Mexico's largest lake, its boardwalk and the artists' village of Ajijic.", "es": "El lago más grande de México, su malecón y el pueblo de artistas de Ajijic."}, "ancre": {"fr": "Respirer au bord du lac Chapala et à Ajijic", "en": "Breathe by Lake Chapala and in Ajijic", "es": "Respirar a la orilla del lago de Chapala y en Ajijic"}}, {"ville": "gdl", "envie": "sorties", "budget": 1, "nom": {"fr": "La lucha libre du mardi", "en": "Tuesday lucha libre", "es": "La lucha libre del martes"}, "desc": {"fr": "Masques, cris et acrobaties : le spectacle populaire du mardi soir à l'Arena Coliseo.", "en": "Masks, chants and acrobatics: Tuesday night's popular show at Arena Coliseo.", "es": "Máscaras, gritos y acrobacias: el espectáculo popular del martes en la Arena Coliseo."}, "ancre": {"fr": "Vibrer à la lucha libre du mardi", "en": "Feel lucha libre on a Tuesday", "es": "Vibrar con la lucha libre del martes"}}, {"ville": "mer", "envie": "culture", "budget": 0, "nom": {"fr": "Remonter le Paseo de Montejo", "en": "Walk up Paseo de Montejo", "es": "Recorrer el Paseo de Montejo"}, "desc": {"fr": "Les grandes demeures du siècle du henequén, à pied ou en calèche.", "en": "The grand mansions of the henequen era, on foot or by horse carriage.", "es": "Las grandes casonas de la época del henequén, a pie o en calesa."}, "ancre": {"fr": "Remonter le Paseo de Montejo", "en": "Walk up Paseo de Montejo", "es": "Recorrer el Paseo de Montejo"}}, {"ville": "mer", "envie": "culture", "budget": 1, "nom": {"fr": "Uxmal, le joyau Puuc", "en": "Uxmal, the Puuc jewel", "es": "Uxmal, la joya Puuc"}, "desc": {"fr": "La grande cité maya Puuc, sa pyramide du Devin et ses frises de pierre.", "en": "The great Puuc Maya city, its Pyramid of the Magician and stone friezes.", "es": "La gran ciudad maya Puuc, su pirámide del Adivino y sus frisos de piedra."}, "ancre": {"fr": "Admirer Uxmal, le joyau Puuc", "en": "Admire Uxmal, the Puuc jewel", "es": "Admirar Uxmal, la joya Puuc"}}, {"ville": "mer", "envie": "pleinair", "budget": 1, "nom": {"fr": "Les cenotes de Homún", "en": "The cenotes of Homún", "es": "Los cenotes de Homún"}, "desc": {"fr": "Une boucle de cenotes d'eau cristalline autour du village de Homún, fraîcheur garantie.", "en": "A loop of crystal-clear cenotes around the village of Homún, cool water guaranteed.", "es": "Una ruta de cenotes de agua cristalina alrededor de Homún, frescura garantizada."}, "ancre": {"fr": "Enchaîner les cenotes de Homún", "en": "String together the cenotes of Homún", "es": "Encadenar los cenotes de Homún"}}, {"ville": "mer", "envie": "mer", "budget": 0, "nom": {"fr": "Prendre l'air à Progreso", "en": "Get some air in Progreso", "es": "Tomar el aire en Progreso"}, "desc": {"fr": "La plage des gens de Mérida : promenade, fruits de mer et brise du golfe.", "en": "Merida's own beach: boardwalk, seafood and a Gulf breeze.", "es": "La playa de los meridanos: malecón, mariscos y brisa del golfo."}, "ancre": {"fr": "Prendre l’air à Progreso", "en": "Get some air in Progreso", "es": "Tomar el aire en Progreso"}}, {"ville": "mer", "envie": "bouffe", "budget": 2, "nom": {"fr": "Food tour à Mérida", "en": "Merida food tour", "es": "Tour gastronómico en Mérida"}, "desc": {"fr": "Cochinita pibil, panuchos et marchés : la cuisine yucatèque là où elle vit.", "en": "Cochinita pibil, panuchos and markets: Yucatecan food where it lives.", "es": "Cochinita pibil, panuchos y mercados: la cocina yucateca donde vive."}, "ancre": {"fr": "Manger Mérida en food tour", "en": "Eat your way through Merida on a food tour", "es": "Comerse Mérida en un food tour"}}, {"ville": "qc", "envie": "culture", "budget": 1, "nom": {"fr": "Marcher le Vieux-Québec avec un guide", "en": "Walk Old Quebec with a guide", "es": "Recorrer el Viejo Quebec con un guía"}, "desc": {"fr": "Remparts, rues pavées et terrasse Dufferin, avec les histoires d'un guide local.", "en": "Ramparts, cobbled streets and Dufferin Terrace, with a local guide's stories.", "es": "Murallas, calles empedradas y terraza Dufferin, con las historias de un guía local."}, "ancre": {"fr": "Marcher le Vieux-Québec avec un guide", "en": "Walk Old Quebec with a guide", "es": "Recorrer el Viejo Quebec con un guía"}}, {"ville": "qc", "envie": "pleinair", "budget": 1, "nom": {"fr": "La chute Montmorency", "en": "Montmorency Falls", "es": "La cascada Montmorency"}, "desc": {"fr": "Une chute plus haute que celles du Niagara, à 15 minutes du centre-ville.", "en": "A waterfall taller than Niagara's, 15 minutes from downtown.", "es": "Una cascada más alta que las del Niágara, a 15 minutos del centro."}, "ancre": {"fr": "Monter à la chute Montmorency", "en": "Ride up to Montmorency Falls", "es": "Subir a la cascada Montmorency"}}, {"ville": "qc", "envie": "bouffe", "budget": 1, "nom": {"fr": "Goûter l'île d'Orléans", "en": "Taste Île d'Orléans", "es": "Saborear la isla de Orleans"}, "desc": {"fr": "Cidres, fraises et produits du terroir sur la route des saveurs de l'île.", "en": "Ciders, strawberries and local products along the island's flavour route.", "es": "Sidras, fresas y productos locales en la ruta de sabores de la isla."}, "ancre": {"fr": "Goûter l’île d’Orléans", "en": "Taste Île d’Orléans", "es": "Saborear la isla de Orleans"}}, {"ville": "qc", "envie": "mer", "budget": 2, "nom": {"fr": "Voir Québec depuis le fleuve", "en": "See Quebec from the river", "es": "Ver Quebec desde el río"}, "desc": {"fr": "Une croisière sur le Saint-Laurent : la ville et l'île d'Orléans vues de l'eau.", "en": "A St. Lawrence cruise: the city and Île d'Orléans seen from the water.", "es": "Un crucero por el San Lorenzo: la ciudad y la isla de Orleans vistas desde el agua."}, "ancre": {"fr": "Voir Québec depuis le fleuve", "en": "See Quebec from the river", "es": "Ver Quebec desde el río"}}, {"ville": "qc", "envie": "pleinair", "budget": 0, "nom": {"fr": "Traverser les plaines d'Abraham", "en": "Cross the Plains of Abraham", "es": "Cruzar las llanuras de Abraham"}, "desc": {"fr": "Le grand parc historique de Québec, parfait pour marcher, pique-niquer et respirer.", "en": "Quebec's great historic park, perfect for walking, picnics and breathing room.", "es": "El gran parque histórico de Quebec, perfecto para caminar, hacer pícnic y respirar."}, "ancre": {"fr": "Traverser les plaines d’Abraham", "en": "Cross the Plains of Abraham", "es": "Cruzar las llanuras de Abraham"}}, {"ville": "tor", "envie": "sorties", "budget": 2, "nom": {"fr": "Monter à la Tour CN", "en": "Climb the CN Tower", "es": "Subir a la Torre CN"}, "desc": {"fr": "La vue sur la ville et le lac depuis 342 mètres, plancher de verre compris.", "en": "The view over the city and the lake from 342 metres up, glass floor included.", "es": "La vista de la ciudad y el lago desde 342 metros, suelo de cristal incluido."}, "ancre": {"fr": "Monter à la Tour CN", "en": "Climb the CN Tower", "es": "Subir a la Torre CN"}}, {"ville": "tor", "envie": "pleinair", "budget": 1, "nom": {"fr": "S'évader aux îles de Toronto", "en": "Escape to the Toronto Islands", "es": "Escaparse a las islas de Toronto"}, "desc": {"fr": "Un traversier, des vélos et la plus belle vue sur la silhouette de Toronto.", "en": "A ferry, bikes and the best view of Toronto's skyline.", "es": "Un ferri, bicicletas y la mejor vista del perfil de Toronto."}, "ancre": {"fr": "S’évader aux îles de Toronto", "en": "Escape to the Toronto Islands", "es": "Escaparse a las islas de Toronto"}}, {"ville": "tor", "envie": "culture", "budget": 0, "nom": {"fr": "Flâner dans le Distillery District", "en": "Stroll the Distillery District", "es": "Pasear por el Distillery District"}, "desc": {"fr": "Briques rouges, galeries et cafés dans l'ancienne distillerie Gooderham et Worts.", "en": "Red brick, galleries and cafés in the old Gooderham and Worts distillery.", "es": "Ladrillo rojo, galerías y cafés en la antigua destilería Gooderham y Worts."}, "ancre": {"fr": "Flâner dans le Distillery District", "en": "Stroll through the Distillery District", "es": "Pasear por el Distillery District"}}, {"ville": "tor", "envie": "bouffe", "budget": 1, "nom": {"fr": "Manger au marché St. Lawrence", "en": "Eat at St. Lawrence Market", "es": "Comer en el mercado St. Lawrence"}, "desc": {"fr": "Un marché couvert historique : fromages, peameal bacon et spécialités du monde.", "en": "A historic covered market: cheeses, peameal bacon and specialties from everywhere.", "es": "Un mercado cubierto histórico: quesos, peameal bacon y especialidades del mundo."}, "ancre": {"fr": "Manger au marché St. Lawrence", "en": "Eat your way through St. Lawrence Market", "es": "Comer en el mercado St. Lawrence"}}, {"ville": "tor", "envie": "culture", "budget": 2, "nom": {"fr": "Le Musée royal de l'Ontario (ROM)", "en": "The Royal Ontario Museum (ROM)", "es": "El Museo Real de Ontario (ROM)"}, "desc": {"fr": "Dinosaures, cultures du monde et galeries canadiennes dans le grand musée de Toronto.", "en": "Dinosaurs, world cultures and Canadian galleries in Toronto's great museum.", "es": "Dinosaurios, culturas del mundo y galerías canadienses en el gran museo de Toronto."}, "ancre": {"en": "Explore the Royal Ontario Museum (ROM)", "es": "Explorar el Museo Real de Ontario (ROM)", "fr": "Explorer le Musée royal de l’Ontario (ROM)"}}];
+  var classes = document.body.className;
+  var lang = 'fr';
+  var parClasse = false;
+  if (classes.indexOf('post-template-article-anglais') !== -1) { lang = 'en'; parClasse = true; }
+  if (classes.indexOf('post-template-art-culo-espa-ol') !== -1) { lang = 'es'; parClasse = true; }
+  if (parClasse === false) {
+    var chemin = window.location.pathname;
+    if (chemin === '/en') { lang = 'en'; }
+    if (chemin.indexOf('/en/') === 0) { lang = 'en'; }
+    if (chemin === '/es') { lang = 'es'; }
+    if (chemin.indexOf('/es/') === 0) { lang = 'es'; }
+  }
+  var t = TEXTES[lang];
+  var choix = { ville: 'pv', envie: 'culture', budget: 'x' };
+  function el(id) { return document.getElementById(id); }
+  el('ttaBtnTxt').textContent = t.bouton;
+  el('ttaBtn').setAttribute('aria-label', t.bouton);
+  el('ttaModal').setAttribute('aria-label', t.titre);
+  el('ttaFermer').setAttribute('aria-label', t.fermer);
+  el('ttaMention').textContent = t.mention;
+  el('ttaTitre').textContent = t.titre;
+  el('ttaCadrage').textContent = t.cadrage;
+  el('ttaQ1').textContent = t.q1;
+  el('ttaQ2').textContent = t.q2;
+  el('ttaQ3').textContent = t.q3;
+  el('ttaGo').textContent = t.go;
+  function pastilles(boxId, table, cle, defaut) {
+    var box = el(boxId);
+    Object.keys(table).forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tta-pastille';
+      b.textContent = table[k];
+      if (k === defaut) { b.classList.add('tta-sel'); }
+      b.addEventListener('click', function () {
+        choix[cle] = k;
+        var enfants = box.children;
+        for (var i = 0; i < enfants.length; i++) { enfants[i].classList.remove('tta-sel'); }
+        b.classList.add('tta-sel');
+      });
+      box.appendChild(b);
+    });
+  }
+  pastilles('ttaVilles', t.villes, 'ville', 'pv');
+  pastilles('ttaEnvies', t.envies, 'envie', 'culture');
+  pastilles('ttaBudgets', t.budgets, 'budget', 'x');
+  var cacheEv = {};
+  var cacheRes = {};
+  var jetonRecherche = 0;
+  function aujourdhui() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1);
+    if (m.length === 1) { m = '0' + m; }
+    var j = String(d.getDate());
+    if (j.length === 1) { j = '0' + j; }
+    return d.getFullYear() + '-' + m + '-' + j;
+  }
+  function unionLangues(table, envie) {
+    var vus = {};
+    var out = [];
+    ['fr', 'en', 'es'].forEach(function (l) {
+      var liste = (table[l] || {})[envie] || [];
+      liste.forEach(function (x) {
+        if (vus[x]) { return; }
+        vus[x] = true;
+        out.push(x);
+      });
+    });
+    return out;
+  }
+  function correspond(ev, envie) {
+    var i;
+    var fc = FILTRES.classes[envie] || [];
+    for (i = 0; i < fc.length; i++) { if (ev.classes.indexOf(fc[i]) !== -1) { return true; } }
+    var fb = unionLangues(FILTRES.badges, envie);
+    for (i = 0; i < fb.length; i++) { if (ev.badges.indexOf(fb[i]) !== -1) { return true; } }
+    var fm = unionLangues(FILTRES.mots, envie);
+    var nom = ev.nom.toLowerCase();
+    for (i = 0; i < fm.length; i++) { if (nom.indexOf(fm[i]) !== -1) { return true; } }
+    return false;
+  }
+  function analyserEvenements(html, page) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var cartes = doc.querySelectorAll('article.card');
+    var vus = {};
+    var items = [];
+    var ajd = aujourdhui();
+    cartes.forEach(function (c) {
+      var cle = c.getAttribute('data-cle');
+      if (cle === null) { return; }
+      if (vus[cle]) { return; }
+      var fin = c.getAttribute('data-fin') || '';
+      if (fin < ajd) { return; }
+      var h3 = c.querySelector('h3');
+      if (h3 === null) { return; }
+      vus[cle] = true;
+      var fort = c.querySelector('p strong');
+      var badges = [];
+      c.querySelectorAll('.badge').forEach(function (b) { badges.push(b.textContent.trim()); });
+      var classes = [];
+      (c.getAttribute('class') || '').split(' ').forEach(function (x) { if (x.indexOf('c-') === 0) { classes.push(x); } });
+      items.push({ cle: cle, page: page, debut: c.getAttribute('data-debut') || '', nom: h3.textContent.trim(), dates: fort ? fort.textContent.trim() : '', badges: badges, classes: classes, gratuit: badges.some(function (b) { return FILTRES.gratuits.indexOf(b) !== -1; }) });
+    });
+    items.sort(function (x, y) { return x.debut < y.debut ? -1 : 1; });
+    return items;
+  }
+  function fragmentLien(base, txt) {
+    if (txt.indexOf('-') === -1) { return base + '#:~:text=' + encodeURIComponent(txt); }
+    var mots = txt.split(' ');
+    var idx = -1;
+    mots.forEach(function (mo, i) { if (idx === -1) { if (mo.indexOf('-') !== -1) { idx = i; } } });
+    var avant = mots.slice(0, idx).join(' ');
+    var partiel = mots[idx].split('-')[0];
+    var debut = (avant + ' ' + partiel).trim();
+    var fin = mots.slice(idx + 1).join(' ');
+    if (debut) {
+      if (fin) { return base + '#:~:text=' + encodeURIComponent(debut) + ',' + encodeURIComponent(fin); }
+      return base + '#:~:text=' + encodeURIComponent(debut);
+    }
+    return base + '#:~:text=' + encodeURIComponent(fin);
+  }
+  function peutEtreRendre(jeton) {
+    if (jeton !== jetonRecherche) { return; }
+    if (cacheEv[choix.ville + '-' + lang] === undefined) { return; }
+    if (RESERVER[choix.ville]) {
+      if (cacheRes[choix.ville + '-' + lang] === undefined) { return; }
+    }
+    rendreFusion();
+  }
+  function guidesListe() {
+    var exact = ACTS.filter(function (a) {
+      if (a.ville !== choix.ville) { return false; }
+      if (a.envie !== choix.envie) { return false; }
+      if (choix.budget === 'x') { return true; }
+      return String(a.budget) === choix.budget;
+    });
+    var parEnvie = ACTS.filter(function (a) {
+      if (a.ville !== choix.ville) { return false; }
+      if (a.envie !== choix.envie) { return false; }
+      if (choix.budget === '0') { return a.budget === 0; }
+      return true;
+    });
+    var parVille = ACTS.filter(function (a) {
+      if (a.ville !== choix.ville) { return false; }
+      if (choix.budget === '0') { return a.budget === 0; }
+      return true;
+    });
+    var vus = {};
+    var items = [];
+    [exact, parEnvie, parVille].forEach(function (liste) {
+      liste.forEach(function (a) {
+        if (vus[a.nom.fr]) { return; }
+        vus[a.nom.fr] = true;
+        items.push({ genre: 'guide', nom: a.nom[lang], desc: a.desc[lang], pastille: t.budgets[String(a.budget)], lien: fragmentLien(GUIDES[choix.ville][lang], a.ancre[lang]) });
+      });
+    });
+    return items;
+  }
+  function evenementsListe() {
+    var items = cacheEv[choix.ville + '-' + lang];
+    if (items === null || items === undefined) { return []; }
+    var sel = items.filter(function (ev) { return correspond(ev, choix.envie); });
+    if (choix.budget === '0') {
+      sel = sel.filter(function (ev) { return ev.gratuit; });
+    }
+    if (sel.length === 0) {
+      if (choix.budget === '0') {
+        sel = items.filter(function (ev) { return ev.gratuit; });
+      } else {
+        sel = items;
+      }
+    }
+    return sel.map(function (ev) {
+      return { genre: 'evenement', nom: ev.nom, desc: ev.dates ? '📅 ' + ev.dates : '', pastille: ev.gratuit ? t.budgets['0'] : '', lien: ev.page + '?fiche=' + encodeURIComponent(ev.cle) };
+    });
+  }
+  function reserverListe() {
+    if (RESERVER[choix.ville] === undefined) { return []; }
+    if (choix.budget === '0') { return []; }
+    var items = cacheRes[choix.ville + '-' + lang];
+    if (items === null || items === undefined) { return []; }
+    var fm = unionLangues(FILTRES.mots, choix.envie);
+    var oui = [];
+    var non = [];
+    items.forEach(function (it) {
+      var nom = it.nom.toLowerCase();
+      var touche = false;
+      fm.forEach(function (mot) { if (nom.indexOf(mot) !== -1) { touche = true; } });
+      if (touche) { oui.push(it); } else { non.push(it); }
+    });
+    return oui.concat(non).map(function (it) {
+      return { genre: 'reserver', nom: it.nom, desc: '', pastille: t.tagReserver, lien: fragmentLien(RESERVER[choix.ville][lang], it.nom) };
+    });
+  }
+  function rendreFusion() {
+    var sources = [evenementsListe(), reserverListe(), guidesListe()];
+    var melange = [];
+    var reste = true;
+    var tour = 0;
+    while (reste) {
+      reste = false;
+      sources.forEach(function (liste) {
+        if (tour < liste.length) {
+          melange.push(liste[tour]);
+          reste = true;
+        }
+      });
+      tour = tour + 1;
+    }
+    melange = melange.slice(0, 6);
+    var h = '<p class="tta-res-titre">' + t.pourToi + t.villes[choix.ville] + t.suffixe + '</p>';
+    melange.forEach(function (it) {
+      h += '<div class="tta-carte"><p class="tta-carte-nom"><a href="' + it.lien + '">' + it.nom + '</a></p>';
+      if (it.desc) { h += '<p class="tta-carte-desc">' + it.desc + '</p>'; }
+      if (it.pastille) { h += '<span class="tta-prix">' + it.pastille + '</span>'; }
+      h += '</div>';
+    });
+    h += '<p class="tta-pied"><a href="' + AVENIR[choix.ville][lang] + '">' + t.toutCalendrier + '</a></p>';
+    if (RESERVER[choix.ville]) {
+      h += '<p class="tta-pied"><a href="' + RESERVER[choix.ville][lang] + '">' + t.toutVoir + '</a></p>';
+    }
+    el('ttaRes').innerHTML = h;
+  }
+    function chargerPageHtml(u) {
+    // 2026-12-22 : via l'API WordPress (ACAO présent) et non le HTML de la page (aucun ACAO,
+    // fetch bloqué depuis outils.lucnsteveonleave.com). Même contenu, mêmes cartes.
+    var slug = u.replace(/\/$/, '').split('/').pop();
+    var api = 'https://public-api.wordpress.com/wp/v2/sites/lucnsteveonleave.com/pages?slug=' + encodeURIComponent(slug) + String.fromCharCode(38) + '_fields=content';
+    return fetch(api).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.length === 0) { throw new Error('page introuvable'); }
+      return d[0].content.rendered;
+    });
+  }
+  function chargerEvenements(ville, jeton) {
+    var cle = ville + '-' + lang;
+    if (cacheEv[cle] !== undefined) { peutEtreRendre(jeton); return; }
+    var pages = PAGES_AVENIR[ville][lang];
+    var promesses = pages.map(function (u) {
+      return chargerPageHtml(u).then(function (html) { return analyserEvenements(html, u); }).catch(function () { return []; });
+    });
+    Promise.all(promesses).then(function (listes) {
+      var vus = {};
+      var tous = [];
+      listes.forEach(function (items) {
+        items.forEach(function (ev) {
+          if (vus[ev.cle]) { return; }
+          vus[ev.cle] = true;
+          tous.push(ev);
+        });
+      });
+      tous.sort(function (x, y) { return x.debut < y.debut ? -1 : 1; });
+      cacheEv[cle] = tous.length > 0 ? tous : null;
+      peutEtreRendre(jeton);
+    });
+  }
+  function analyserReserver(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var noeuds = doc.querySelectorAll('h2, h3, a');
+    var titre = '';
+    var vus = {};
+    var items = [];
+    noeuds.forEach(function (n) {
+      if (n.tagName === 'A') {
+        var href = n.getAttribute('href') || '';
+        if (href.indexOf('getyourguide') !== -1 || href.indexOf('viator') !== -1) {
+          if (titre.length > 2) {
+            if (vus[titre] !== true) { vus[titre] = true; items.push({ nom: titre }); }
+          }
+        }
+      } else {
+        titre = n.textContent.replace(/\s+/g, ' ').trim();
+      }
+    });
+    return items.slice(0, 5);
+  }
+  function chargerReserver(ville, jeton) {
+    var cle = ville + '-' + lang;
+    if (cacheRes[cle] !== undefined) { peutEtreRendre(jeton); return; }
+    chargerPageHtml(RESERVER[ville][lang]).then(function (html) {
+      cacheRes[cle] = analyserReserver(html);
+      peutEtreRendre(jeton);
+    }).catch(function () {
+      cacheRes[cle] = null;
+      peutEtreRendre(jeton);
+    });
+  }
+  function resultats() {
+    jetonRecherche = jetonRecherche + 1;
+    var jeton = jetonRecherche;
+    el('ttaRes').innerHTML = '<p class="tta-res-titre">' + t.pourToi + t.villes[choix.ville] + t.suffixe + '</p><p class="tta-chargement">' + t.chargement + '</p>';
+    chargerEvenements(choix.ville, jeton);
+    if (RESERVER[choix.ville]) {
+      chargerReserver(choix.ville, jeton);
+    }
+    peutEtreRendre(jeton);
+  }
+  el('ttaGo').addEventListener('click', resultats);
+  el('ttaRes').addEventListener('click', function (e) { if (e.target.closest('a')) { fermer(); } });
+  var modale = el('ttaModal');
+  function ouvrir() {
+    modale.classList.add('tta-ouvert');
+    el('ttaWrap').classList.add('tta-calme');
+  }
+  function fermer() { modale.classList.remove('tta-ouvert'); }
+  el('ttaBtn').addEventListener('click', ouvrir);
+  el('ttaFermer').addEventListener('click', fermer);
+  modale.addEventListener('click', function (e) { if (e.target === modale) { fermer(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fermer(); } });
+})();
+</script>
