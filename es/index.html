@@ -901,12 +901,22 @@ document.querySelectorAll('.ls-lang-btn').forEach(function(b){b.addEventListener
     }
     el('ttaRes').innerHTML = h;
   }
+    function chargerPageHtml(u) {
+    // 2026-12-22 : via l'API WordPress (ACAO présent) et non le HTML de la page (aucun ACAO,
+    // fetch bloqué depuis outils.lucnsteveonleave.com). Même contenu, mêmes cartes.
+    var slug = u.replace(/\/$/, '').split('/').pop();
+    var api = 'https://public-api.wordpress.com/wp/v2/sites/lucnsteveonleave.com/pages?slug=' + encodeURIComponent(slug) + String.fromCharCode(38) + '_fields=content';
+    return fetch(api).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.length === 0) { throw new Error('page introuvable'); }
+      return d[0].content.rendered;
+    });
+  }
   function chargerEvenements(ville, jeton) {
     var cle = ville + '-' + lang;
     if (cacheEv[cle] !== undefined) { peutEtreRendre(jeton); return; }
     var pages = PAGES_AVENIR[ville][lang];
     var promesses = pages.map(function (u) {
-      return fetch(u).then(function (r) { return r.text(); }).then(function (html) { return analyserEvenements(html, u); }).catch(function () { return []; });
+      return chargerPageHtml(u).then(function (html) { return analyserEvenements(html, u); }).catch(function () { return []; });
     });
     Promise.all(promesses).then(function (listes) {
       var vus = {};
@@ -946,7 +956,7 @@ document.querySelectorAll('.ls-lang-btn').forEach(function(b){b.addEventListener
   function chargerReserver(ville, jeton) {
     var cle = ville + '-' + lang;
     if (cacheRes[cle] !== undefined) { peutEtreRendre(jeton); return; }
-    fetch(RESERVER[ville][lang]).then(function (r) { return r.text(); }).then(function (html) {
+    chargerPageHtml(RESERVER[ville][lang]).then(function (html) {
       cacheRes[cle] = analyserReserver(html);
       peutEtreRendre(jeton);
     }).catch(function () {
