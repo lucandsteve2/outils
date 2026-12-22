@@ -116,7 +116,7 @@ gtag('config', 'G-S20KDL0JJF');
     <main>
       <p style="font-family:Arial,sans-serif;font-size:.9rem">🌐 <a href="https://outils.lucnsteveonleave.com/recherche/">Version française</a> · <a href="https://outils.lucnsteveonleave.com/en/search/">English version</a> · Español</p>
       <h1>Búsqueda</h1>
-      <p class="sub">Busca en nuestros destinos, guías y artículos — solo en español.</p>
+      <p class="sub">Busca en nuestros destinos, guías, artículos y actividades — solo en español.</p>
       <input id="q" type="search" placeholder="Ej.: Mérida, presupuesto, carro…" aria-label="Búsqueda" autocomplete="off" />
       <p id="etat">Cargando el catálogo…</p>
       <div id="resultats"></div>
@@ -144,34 +144,74 @@ gtag('config', 'G-S20KDL0JJF');
         if (estArticle && ES_POSTS.indexOf(item.id) >= 0) return "es";
         return "fr";
       }
-      function charger(url, estArticle){
-        return fetch(url).then(function(r){ return r.json(); }).then(function(items){
-          items.forEach(function(item){
-            if (langueDe(item, estArticle) !== LANG) return;
-            var img = null;
-            try { img = item._embedded["wp:featuredmedia"][0].source_url; } catch(e) {}
-            catalogue.push({ titre: texte(item.title.rendered), extrait: texte(item.excerpt.rendered), lien: item.link, img: img,
-                             cherche: norme(texte(item.title.rendered) + " " + texte(item.excerpt.rendered)) });
-          });
-        });
+      function entree(item, estArticle){
+        if (langueDe(item, estArticle) !== LANG) return null;
+        var img = null;
+        try { img = item._embedded["wp:featuredmedia"][0].source_url; } catch(e) {}
+        return { id: item.id, titre: texte(item.title.rendered), extrait: texte(item.excerpt.rendered),
+                 lien: item.link, img: img,
+                 cherche: norme(texte(item.title.rendered) + " " + texte(item.excerpt.rendered)) };
+      }
+      function charger(type, estArticle){
+        // Catalogue léger (context=embed : titre + extrait + image, sans le contenu)
+        // et paginé au complet : avant, per_page=100 sans pagination tronquait à
+        // 100 pages sur 140 et chargeait ~19,5 Mo de contenu jamais cherché.
+        var champs = "context=embed&_embed=1";
+        function page(n){
+          return fetch(API + "/" + type + "?per_page=100&page=" + n + "&status=publish&" + champs)
+            .then(function(r){ return r.json().then(function(items){ return { items: items, pages: parseInt(r.headers.get("X-WP-TotalPages") || "1", 10) }; }); })
+            .then(function(res){
+              res.items.forEach(function(item){ var e = entree(item, estArticle); if (e) catalogue.push(e); });
+              if (n < res.pages) return page(n + 1);
+            });
+        }
+        return page(1);
       }
       var etat = document.getElementById("etat"), boite = document.getElementById("resultats"), champ = document.getElementById("q");
-      Promise.all([ charger(API + "/pages?per_page=100&status=publish&_embed=1", false),
-                    charger(API + "/posts?per_page=100&status=publish&_embed=1", true) ])
+      Promise.all([ charger("pages", false), charger("posts", true) ])
         .then(function(){ pret = true; etat.textContent = MSG.astuce; var q0 = new URLSearchParams(location.search).get("q"); if (q0) { champ.value = q0; } if (champ.value.trim().length >= 2) { chercher(); } })
         .catch(function(){ etat.textContent = MSG.erreur; });
-      function chercher(){
-        var q = norme(champ.value.trim());
-        if (!pret && q.length >= 2) { boite.innerHTML = ""; etat.textContent = MSG.chargement; return; }
-        if (q.length < 2) { boite.innerHTML = ""; etat.textContent = MSG.astuce; return; }
-        var mots = q.split(/\s+/).filter(Boolean);
-        var res = catalogue.filter(function(e){ return mots.every(function(m){ return e.cherche.indexOf(m) >= 0; }); });
+      var minuteur = null, jeton = 0;
+      function afficher(res){
         etat.textContent = res.length ? (res.length + " " + MSG.resultats) : MSG.aucun;
         boite.innerHTML = res.map(function(e){
           var img = e.img ? '<a href="' + e.lien + '"><img src="' + e.img + '" alt="" loading="lazy" /></a>' : "";
           var ext = e.extrait.length > 200 ? e.extrait.slice(0, 200) + "…" : e.extrait;
           return '<article class="carte">' + img + '<div class="txt"><h2><a href="' + e.lien + '">' + e.titre + '</a></h2><p>' + ext + '</p></div></article>';
         }).join("");
+      }
+      function chercher(){
+        var q = norme(champ.value.trim());
+        if (!pret && q.length >= 2) { boite.innerHTML = ""; etat.textContent = MSG.chargement; return; }
+        if (q.length < 2) { boite.innerHTML = ""; etat.textContent = MSG.astuce; return; }
+        var mots = q.split(/\s+/).filter(Boolean);
+        var res = catalogue.filter(function(e){ return mots.every(function(m){ return e.cherche.indexOf(m) >= 0; }); });
+        afficher(res);
+        // Contenu des pages (fiches des outils « À venir » comprises) : recherche
+        // côté serveur WordPress, qui lit le contenu à jour à chaque requête —
+        // aucun catalogue de fiches à synchroniser lors des refreshs.
+        var monJeton = ++jeton;
+        clearTimeout(minuteur);
+        minuteur = setTimeout(function(){
+          var champs = "context=embed&_embed=1";
+          Promise.all([ "pages", "posts" ].map(function(type){
+            return fetch(API + "/" + type + "?per_page=100&status=publish&search=" + encodeURIComponent(q) + "&" + champs)
+              .then(function(r){ return r.json(); })
+              .then(function(items){ return items.map(function(item){ return entree(item, type === "posts"); }).filter(Boolean); })
+              .catch(function(){ return []; });
+          })).then(function(listes){
+            if (monJeton !== jeton || norme(champ.value.trim()) !== q) return;
+            var vus = {}, fusion = res.slice();
+            fusion.forEach(function(e){ vus[e.lien] = true; });
+            listes[0].concat(listes[1]).forEach(function(e){
+              if (vus[e.lien]) return;
+              vus[e.lien] = true;
+              var connue = catalogue.filter(function(c){ return c.lien === e.lien; })[0];
+              fusion.push(connue || e);
+            });
+            afficher(fusion);
+          });
+        }, 350);
       }
       champ.addEventListener("input", chercher);
     </script>
