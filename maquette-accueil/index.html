@@ -148,7 +148,7 @@ function appliquerAgenda(){
  document.querySelectorAll('.filtre-periode').forEach(function(b){b.classList.toggle('actif',Number(b.dataset.periode)===periodeActive)});
  document.querySelectorAll('.agenda-panneau').forEach(function(panneau){
   var actif=panneau.dataset.panel===villeActive;panneau.hidden=!actif;if(!actif)return;
-  var visibles=0,totalPeriode=Number(panneau.dataset['total'+periodeActive]||0);
+  var visibles=0,totalPeriode=Number(panneau.getAttribute('data-total-'+periodeActive)||0);
   panneau.querySelectorAll('.even').forEach(function(article){
    var auj=new Date();auj.setHours(0,0,0,0);var finFenetre=new Date(auj.getTime()+periodeActive*864e5);
    var dansPeriode=(article.dataset.intervalles||'').split(',').some(function(iv){var p=iv.split('/');return p.length===2&&(p[0]===''||new Date(p[0]+'T00:00:00')<=finFenetre)&&new Date(p[1]+'T00:00:00')>=auj});
@@ -253,7 +253,7 @@ Promise.all(VILLES.map(function(slug){
   [[7,10],[14,14],[30,18]].forEach(function(pp){selectionPeriode(pp[0],pp[1]).forEach(function(f){f._periodes=f._periodes||[];if(f._periodes.indexOf(pp[0])===-1)f._periodes.push(pp[0]);if(choisis.indexOf(f)===-1)choisis.push(f)})});
   choisis.sort(function(a,b){return debutEffectif(a,30)-debutEffectif(b,30)||new Date(a.fin)-new Date(b.fin)});
   var panneau=document.querySelector('[data-panel="'+slug+'"]');
-  if(panneau&&candidats.length){[7,14,30].forEach(function(per){var _n=ev.filter(function(f){return f.slug===slug&&chevauche(f,per)}).length;if(_n>0)panneau.dataset['total'+per]=_n})}
+  if(panneau&&candidats.length){[7,14,30].forEach(function(per){var _n=ev.filter(function(f){return f.slug===slug&&chevauche(f,per)}).length;if(_n>0)panneau.setAttribute('data-total-'+per,_n)})}
   if(panneau&&choisis.length)panneau.innerHTML=choisis.map(function(f){var cours=enCours(f);var d=debutEffectif(f,30);
    var ivs=intervalles(f).map(function(iv){return (iv[0]?iso(iv[0]):'')+'/'+iso(iv[1])}).join(',');
    var dateHtml=cours?'<div class="date date-cours"><b>En</b>cours</div>':'<div class="date"><b>'+d.getDate()+'</b>'+mois[d.getMonth()]+'</div>';
