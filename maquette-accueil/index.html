@@ -116,7 +116,7 @@ Promise.all(VILLES.map(function(slug){
   return liste;
  }).catch(function(){return[]});
 })).then(function(tout){
- var ev=[].concat.apply([],tout);var auj=new Date();auj.setHours(0,0,0,0);
+ var ev=[].concat.apply([],tout);if(!ev.length)return;var auj=new Date();auj.setHours(0,0,0,0);
  document.getElementById('totalEv').textContent=ev.length+' événements au calendrier';
  var semaine=ev.filter(function(f){var fin=new Date(f.fin);return fin>=auj&&fin<=new Date(auj.getTime()+7*864e5)})
   .sort(function(a,b){return new Date(a.debut||a.fin)-new Date(b.debut||b.fin)}).slice(0,7);
