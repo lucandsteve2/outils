@@ -202,12 +202,12 @@ Promise.all(VILLES.map(function(slug){
   });
   var aujC=new Date();var isoAuj=aujC.getFullYear()+'-'+String(aujC.getMonth()+1).padStart(2,'0')+'-'+String(aujC.getDate()).padStart(2,'0');
   totalOutil=liste.filter(function(f){return String(f.fin||'').slice(0,10)>=isoAuj}).length;
-  document.querySelector('[data-compteur="'+slug+'"]').textContent=totalOutil+' événements à venir';
+  if(totalOutil>0)document.querySelector('[data-compteur="'+slug+'"]').textContent=totalOutil+' événements à venir';
   return {liste:liste,total:totalOutil};
  });
 })).then(function(tout){
  var ev=[].concat.apply([],tout.map(function(x){return x.liste}));if(!ev.length)return;var auj=new Date();auj.setHours(0,0,0,0);
- document.getElementById('totalEv').textContent=tout.reduce(function(s,x){return s+x.total},0)+' événements à venir';
+ var _somme=tout.reduce(function(s,x){return s+x.total},0);if(tout.every(function(x){return x.total>0}))document.getElementById('totalEv').textContent=_somme+' événements à venir';
  var mois=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
  var MOISN={'janvier':0,'février':1,'mars':2,'avril':3,'mai':4,'juin':5,'juillet':6,'août':7,'septembre':8,'octobre':9,'novembre':10,'décembre':11};
  var DATERE='(\\d{1,2})(?:er)?\\s+(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\\s+(\\d{4})';
@@ -253,7 +253,7 @@ Promise.all(VILLES.map(function(slug){
   [[7,10],[14,14],[30,18]].forEach(function(pp){selectionPeriode(pp[0],pp[1]).forEach(function(f){f._periodes=f._periodes||[];if(f._periodes.indexOf(pp[0])===-1)f._periodes.push(pp[0]);if(choisis.indexOf(f)===-1)choisis.push(f)})});
   choisis.sort(function(a,b){return debutEffectif(a,30)-debutEffectif(b,30)||new Date(a.fin)-new Date(b.fin)});
   var panneau=document.querySelector('[data-panel="'+slug+'"]');
-  if(panneau){[7,14,30].forEach(function(per){panneau.dataset['total'+per]=ev.filter(function(f){return f.slug===slug&&chevauche(f,per)}).length})}
+  if(panneau&&candidats.length){[7,14,30].forEach(function(per){var _n=ev.filter(function(f){return f.slug===slug&&chevauche(f,per)}).length;if(_n>0)panneau.dataset['total'+per]=_n})}
   if(panneau&&choisis.length)panneau.innerHTML=choisis.map(function(f){var cours=enCours(f);var d=debutEffectif(f,30);
    var ivs=intervalles(f).map(function(iv){return (iv[0]?iso(iv[0]):'')+'/'+iso(iv[1])}).join(',');
    var dateHtml=cours?'<div class="date date-cours"><b>En</b>cours</div>':'<div class="date"><b>'+d.getDate()+'</b>'+mois[d.getMonth()]+'</div>';
