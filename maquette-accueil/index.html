@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquette accueil — Luc 'n' Steve on Leave</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--creme:#faf5ec;--papier:#fffdf7;--encre:#17323c;--petrole:#0b4f6c;--sarcelle:#0b3d3a;--corail:#e4572e;--soleil:#f2b705;--rose:#d64570;--vert:#2e7d4f;--bord:#e7dcc8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--creme);color:var(--encre);font-family:Verdana,Geneva,sans-serif;font-size:18px;line-height:1.55}
+a{color:var(--petrole)}img{max-width:100%;display:block}
+.top{position:sticky;top:0;z-index:50;background:#0c262b;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.topin{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:21px;color:#fff;text-decoration:none}.brand span{color:#ffd166}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}nav a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:13px 14px;border-radius:999px;min-height:48px;display:flex;align-items:center}
+nav a.cal{background:var(--corail)}nav a:hover{background:rgba(255,255,255,.14)}nav a.cal:hover{background:#c7431f}
+.lang{font-size:15px;font-weight:800;color:#bfe3ea}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+.hero{padding:54px 0 34px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
+.kicker{display:inline-block;background:#ffe9a8;border:2px dashed #c9973f;padding:7px 14px;border-radius:999px;font-weight:900;font-size:15px;transform:rotate(-1.5deg)}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.02;margin:18px 0;color:var(--sarcelle);letter-spacing:-1.5px}
+h1 em{color:var(--corail);font-style:normal}
+.lead{font-size:21px;max-width:34em}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 26px;border-radius:999px;background:var(--petrole);color:#fff!important;text-decoration:none;font-weight:900;font-size:18px;box-shadow:0 6px 0 #07384e}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #07384e}
+.btn.hot{background:var(--corail);box-shadow:0 6px 0 #9c3517}.btn.ghost{background:#fff;color:var(--petrole)!important;border:3px solid var(--petrole);box-shadow:none}
+.note{font-size:16px;color:#52666e}
+.collage{position:relative;min-height:520px}
+.polaroid{position:absolute;background:#fff;padding:12px 12px 42px;box-shadow:0 18px 38px rgba(23,50,60,.25);border-radius:4px;width:62%}
+.polaroid img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.polaroid figcaption{position:absolute;left:14px;bottom:9px;font-weight:900;font-size:16px}
+.p1{left:0;top:8px;transform:rotate(-4deg);z-index:2}.p2{right:0;top:120px;transform:rotate(3.5deg);z-index:3}.p3{left:12%;bottom:0;transform:rotate(-2deg);width:54%;z-index:4}
+.tape:before{content:"";position:absolute;top:-14px;left:38%;width:92px;height:28px;background:rgba(255,225,130,.78);transform:rotate(-3deg);border-left:2px dashed rgba(0,0,0,.08);border-right:2px dashed rgba(0,0,0,.08);z-index:5}
+.stamp{position:absolute;right:4%;bottom:74px;z-index:6;background:var(--soleil);border:3px solid var(--encre);border-radius:50%;width:128px;height:128px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:15px;line-height:1.25;transform:rotate(9deg);padding:12px}
+.proof{background:var(--sarcelle);color:#fff;border-radius:24px;padding:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center;box-shadow:0 14px 30px rgba(11,61,58,.22)}
+.proof b{display:block;font-size:34px;color:#ffd166}.proof span{font-size:16px;font-weight:700}
+section{padding:58px 0 8px}
+.sur{font-weight:900;color:var(--corail);text-transform:uppercase;letter-spacing:1.5px;font-size:15px}
+h2{font-size:clamp(34px,4.5vw,52px);line-height:1.08;margin:8px 0 12px;color:var(--sarcelle);letter-spacing:-1px}
+.sub{font-size:20px;max-width:42em}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.pill{min-height:52px;border:3px solid var(--petrole);background:#fff;color:var(--petrole);border-radius:999px;padding:10px 22px;font:inherit;font-weight:900;cursor:pointer}
+.pill.on{background:var(--petrole);color:#fff}
+.agenda{background:var(--papier);border:2px solid var(--bord);border-radius:26px;padding:10px 24px;box-shadow:0 16px 34px rgba(23,50,60,.10)}
+.evt{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center;padding:20px 0;border-bottom:2px dashed var(--bord)}
+.evt:last-child{border:0}.datebox{background:var(--petrole);color:#fff;border-radius:16px;text-align:center;padding:10px 6px;font-weight:900;line-height:1.15}
+.datebox b{display:block;font-size:30px}.datebox span{font-size:14px;text-transform:uppercase}
+.evt h3{margin:0 0 4px;font-size:22px;line-height:1.3}.evt p{margin:0;color:#52666e;font-size:16px}
+.citytag{font-weight:900;font-size:15px;padding:8px 13px;border-radius:999px;color:#fff;white-space:nowrap}
+.loading{padding:28px;font-weight:800}
+.cities{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:26px}
+.postcard{grid-column:span 2;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 16px 34px rgba(23,50,60,.14);border-top:12px solid var(--c);display:flex;flex-direction:column}
+.postcard:nth-child(4),.postcard:nth-child(5){grid-column:span 3}
+.postcard img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.pcbody{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcbody h3{font-size:32px;margin:0;color:var(--c);line-height:1.1}
+.trait{font-size:18px;margin:0}.count{font-weight:900;background:#fff3cf;border-radius:999px;padding:7px 13px;align-self:flex-start;font-size:16px}
+.next{margin:4px 0 0;padding-left:20px;font-size:16px}.next li{margin:7px 0}
+.pcbtns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:14px}
+.pcbtns .btn{min-height:54px;padding:12px 20px;font-size:17px}
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:26px}
+.poster{position:relative;border-radius:24px;overflow:hidden;min-height:430px;background:#234;color:#fff;box-shadow:0 18px 36px rgba(0,0,0,.22);display:flex;align-items:flex-end;text-decoration:none}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 28%,rgba(4,25,32,.92))}
+.poster div{position:relative;z-index:2;padding:24px}.poster .bigdate{font-size:42px;font-weight:900;color:#ffd166;line-height:1}
+.poster h3{font-size:26px;line-height:1.2;margin:10px 0}.poster p{margin:0;font-size:16px}
+.badge{position:absolute;z-index:3;top:16px;left:16px;background:var(--corail);color:#fff;font-weight:900;padding:9px 14px;border-radius:999px;transform:rotate(-3deg);font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:#e9f4ef;border-radius:28px;padding:38px}
+.split img{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%;transform:rotate(-1.5deg);box-shadow:0 16px 32px rgba(0,0,0,.18)}
+.big{font-size:21px}
+.guides,.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.guide{background:#fff;border-radius:8px 26px 26px 8px;overflow:hidden;box-shadow:8px 10px 0 rgba(11,79,108,.18);text-decoration:none;color:var(--encre);border-left:14px solid var(--c)}
+.guide img{aspect-ratio:16/10;object-fit:cover;width:100%}.guide div{padding:22px}.guide h3{font-size:25px;margin:0 0 8px;line-height:1.25}.guide p{margin:0;font-size:17px}
+.note-card{background:#fff8c9;padding:26px;box-shadow:0 14px 28px rgba(0,0,0,.14);transform:rotate(-1deg);text-decoration:none;color:var(--encre)}
+.note-card:nth-child(2){background:#dff3ff;transform:rotate(1.2deg)}.note-card:nth-child(3){background:#ffe4ec;transform:rotate(-.6deg)}
+.note-card img{aspect-ratio:16/10;object-fit:cover;width:100%;margin-bottom:18px}.note-card h3{font-size:24px;line-height:1.3;margin:0 0 10px}.note-card p{font-size:17px;margin:0}
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;align-items:center}
+.about img{border-radius:28px;aspect-ratio:1;object-fit:cover;width:100%;box-shadow:0 18px 36px rgba(0,0,0,.18)}
+.postal{margin:58px 0;background:#fff;border:3px dashed var(--corail);border-radius:26px;padding:38px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.fakeform{display:flex;gap:10px;flex-wrap:wrap}.fakeform input{min-height:56px;flex:1;min-width:220px;border:3px solid var(--bord);border-radius:999px;padding:12px 20px;font:inherit;font-size:17px}
+footer{background:#073f3e;color:#fff;margin-top:60px;padding:44px 0}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}.foot a{color:#ffd166;font-weight:800}
+.maquette{background:#17323c;color:#fff;text-align:center;padding:12px 18px;font-weight:900}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding-top:34px}.collage{min-height:470px}.proof{grid-template-columns:repeat(2,1fr)}
+ .cities{grid-template-columns:1fr}.postcard,.postcard:nth-child(4),.postcard:nth-child(5){grid-column:auto}
+ .posters,.guides,.notes{grid-template-columns:1fr}.split,.about,.postal,.foot{grid-template-columns:1fr}
+ .evt{grid-template-columns:78px 1fr}.citytag{grid-column:2;justify-self:start}
+ nav{margin-left:0}.topin{gap:8px}nav a{padding:12px 10px;font-size:15px}
+ .cta .btn{width:100%}.poster{min-height:390px}section{padding-top:46px}
+}
+</style>
+</head>
+<body>
+<div class="maquette">🧪 MAQUETTE — nouvel accueil, rien n'est encore posé sur le vrai site</div>
+<header class="top"><div class="topin">
+<a class="brand" href="https://lucnsteveonleave.com/">Luc <span>'n'</span> Steve</a>
+<nav>
+<a href="#villes">Destinations</a><a class="cal" href="#semaine">📅 Calendriers</a><a href="#guides">Guides</a><a href="#articles">Articles</a><a href="#apropos">À propos</a>
+</nav><span class="lang">FR · EN · ES</span>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<div>
+<span class="kicker">🇨🇦🇲🇽 Deux Québécois, cinq villes, trois langues</span>
+<h1>Vivre où on veut.<br><em>À deux.</em><br>Sans se ruiner.</h1>
+<p class="lead">On est Luc et Steve. On vit lentement entre le Québec et le Mexique, et on note tout ce qui se passe : spectacles, festivals, marchés et fêtes gratuites, dans cinq villes.</p>
+<div class="cta"><a class="btn hot" href="#semaine">📅 Voir cette semaine</a><a class="btn ghost" href="#villes">Choisir ma ville</a></div>
+<p class="note">✅ Calendriers relus chaque lundi · ✅ En français, anglais et espagnol · ✅ Zéro blabla touristique</p>
+</div>
+<div class="collage" aria-label="Collage de photos">
+<figure class="polaroid p1 tape"><img src="https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/12/hero-noel-malecon-2026.jpg?ssl=1" alt="Le Malecón de Puerto Vallarta au coucher du soleil"><figcaption>Puerto Vallarta 🌅</figcaption></figure>
+<figure class="polaroid p2 tape"><img src="https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/10/quebec.jpg?ssl=1" alt="Le Château Frontenac au crépuscule"><figcaption>Québec ❄️</figcaption></figure>
+<figure class="polaroid p3 tape"><img src="https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/09/media-generation-logo-couple-barbe-blanche-0-531e9153-ccdb-43b7-8dae-4161eeb220d4.webp?ssl=1" alt="Luc et Steve"><figcaption>Luc et Steve 💙</figcaption></figure>
+<div class="stamp">Mis à jour<br>cette<br>semaine ✓</div>
+</div>
+</div>
+
+<div class="proof">
+<div><b>5</b><span>villes suivies</span></div>
+<div><b id="totalEvents">…</b><span>événements au calendrier</span></div>
+<div><b>3</b><span>langues</span></div>
+<div><b>Chaque lundi</b><span>on relit tout</span></div>
+</div>
+
+<section id="semaine">
+<p class="sur">📅 L'agenda vivant</p>
+<h2>Qu'est-ce qui se passe, cette semaine?</h2>
+<p class="sub">Pas une liste figée : ces événements viennent directement de nos calendriers, lus en direct quand tu ouvres la page.</p>
+<div class="pills" id="pills">
+<button class="pill on" data-days="7">Cette semaine</button>
+<button class="pill" data-days="3">D'ici 3 jours</button>
+<button class="pill" data-days="14">14 prochains jours</button>
+<button class="pill" data-days="31">Ce mois-ci</button>
+</div>
+<div class="agenda" id="agenda"><p class="loading">⏳ On feuillette les calendriers…</p></div>
+</section>
+
+<section id="villes">
+<p class="sur">✉️ Cartes postales</p>
+<h2>Choisis ta ville, on s'occupe du reste</h2>
+<p class="sub">Une carte par ville : son calendrier d'activités et notre guide, au même endroit. Fini de chercher dans les menus.</p>
+<div class="cities" id="cities"></div>
+</section>
+
+<section id="coups">
+<p class="sur">⭐ Nos coups de cœur</p>
+<h2>Si on ne devait en choisir que quatre</h2>
+<p class="sub">La sélection humaine, pas l'algorithme. Ceux qu'on irait voir nous-mêmes.</p>
+<div class="posters" id="posters"><p class="loading">⏳ On choisit nos affiches…</p></div>
+</section>
+
+<section>
+<div class="split">
+<img src="https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/11/hero-cout-vie-pv-quebec.jpg?ssl=1" alt="Le coût de la vie à Puerto Vallarta vs au Québec">
+<div>
+<p class="sur">🐢 La vie slow, à deux</p>
+<h2>Rester plus longtemps, dépenser moins, vivre pour vrai</h2>
+<p class="big">Pas de tout-inclus, pas de course aux attractions. On loue un appartement, on fait notre épicerie, on connaît le marché du coin. C'est comme ça qu'on vit où on veut, sans être millionnaires.</p>
+<a class="btn" href="https://lucnsteveonleave.com/2026/12/10/faut-il-etre-millionnaire-pour-mener-notre-vie/">Faut-il être millionnaire? →</a>
+</div></div>
+</section>
+
+<section id="guides">
+<p class="sur">📓 Nos carnets</p>
+<h2>Les guides qu'on aurait aimé avoir</h2>
+<div class="guides">
+<a class="guide" style="--c:#e4572e" href="https://lucnsteveonleave.com/top-activites-puerto-vallarta/"><img src="https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/09/media-generation-carte-puerto-vallarta-v2-0-529d93df-35db-4bf3-8ba4-e0245ab9c877.webp?ssl=1" alt="Puerto Vallarta"><div><h3>Puerto Vallarta sans te ruiner</h3><p>Malecón, plages, spectacles et nos adresses testées.</p></div></a>
+<a class="guide" style="--c:#d64570" href="https://lucnsteveonleave.com/top-activites-merida/"><img src="https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/09/media-generation-carte-merida-v2-0-a34db968-2bdb-4219-bdae-2ce2458199d3.webp?ssl=1" alt="Mérida"><div><h3>Les 10 incontournables de Mérida</h3><p>Paseo de Montejo, Uxmal, cenotes et flamants.</p></div></a>
+<a class="guide" style="--c:#0b4f6c" href="https://lucnsteveonleave.com/top-activites-quebec/"><img src="https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/09/media-generation-carte-quebec-v3-0-fe01fb8a-f30f-4052-9572-696fac4c4930.webp?ssl=1" alt="Québec"><div><h3>Québec comme un local</h3><p>Le Vieux-Québec, et tout ce qui se passe autour.</p></div></a>
+</div>
+</section>
+
+<section id="articles">
+<p class="sur">📌 Le mur de notes</p>
+<h2>Dernières histoires du carnet</h2>
+<div class="notes">
+<a class="note-card" href="https://lucnsteveonleave.com/2026/12/10/faut-il-etre-millionnaire-pour-mener-notre-vie/"><img src="https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/12/hero-millionnaire-fr.jpg?ssl=1" alt=""><h3>Faut-il être millionnaire pour mener notre vie?</h3><p>La vraie réponse, chiffres en temps plutôt qu'en dollars.</p></a>
+<a class="note-card" href="https://lucnsteveonleave.com/2026/11/21/fini-les-vacances-la-bourse-plante/"><img src="https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/11/hero-fini-vacances-bourse-avion.jpg?ssl=1" alt=""><h3>Fini les vacances ! La bourse plante 😱</h3><p>Quand le plan rencontre la vraie vie.</p></a>
+<a class="note-card" href="https://lucnsteveonleave.com/2026/11/05/cout-de-la-vie-puerto-vallarta-vs-quebec/"><img src="https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/11/hero-cout-vie-pv-quebec.jpg?ssl=1" alt=""><h3>Le coût de la vie : Puerto Vallarta vs Québec</h3><p>Combien coûtent vraiment nos affaires, poste par poste.</p></a>
+</div>
+</section>
+
+<section id="apropos" class="about">
+<img src="https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/09/media-generation-logo-couple-barbe-blanche-0-531e9153-ccdb-43b7-8dae-4161eeb220d4.webp?ssl=1" alt="Luc et Steve">
+<div>
+<p class="sur">👋 C'est nous</p>
+<h2>Deux gars qui vivent ici et qui notent tout ce qui se passe</h2>
+<p class="big">Luc et Steve, couple québécois francophone. Pas des influenceurs, pas une agence : deux gars ordinaires qui ont décidé de vivre où ils veulent, et qui partagent leurs calendriers, leurs guides et leurs erreurs en trois langues.</p>
+<a class="btn" href="https://lucnsteveonleave.com/">Notre histoire →</a>
+</div>
+</section>
+
+<div class="postal">
+<div>
+<p class="sur">✉️ La carte postale du lundi</p>
+<h2 style="font-size:38px">Ne manque pas la semaine prochaine</h2>
+<p class="big">Un courriel par semaine : les événements à venir dans ta ville, rien d'autre. Zéro spam, désinscription en un clic.</p>
+</div>
+<form class="fakeform" onsubmit="event.preventDefault();this.innerHTML='<strong>🧪 Maquette : le vrai formulaire viendra à la pose.</strong>'">
+<input type="email" placeholder="ton@courriel.ca" aria-label="Courriel">
+<button class="btn hot" type="submit">Je m'abonne</button>
+</form>
+</div>
+</main>
+
+<footer><div class="wrap foot">
+<div><strong style="font-size:24px">Luc 'n' Steve on Leave</strong><p>Vivre où on veut. À deux. Sans se ruiner.</p></div>
+<div><strong>📅 Calendriers</strong><p id="footCal"></p></div>
+<div><strong>🌐 Langues</strong><p>Français · English · Español</p><p><a href="https://lucnsteveonleave.com/">lucnsteveonleave.com</a></p></div>
+</div></footer>
+
+<script>
+var VILLES=[
+ {nom:'Puerto Vallarta',id:2553,couleur:'#e4572e',trait:'Le Malecón au coucher du soleil, les spectacles de la Zona Romántica, la mer à deux pas.',img:'https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/09/media-generation-carte-puerto-vallarta-v2-0-529d93df-35db-4bf3-8ba4-e0245ab9c877.webp?ssl=1',cal:'https://lucnsteveonleave.com/a-venir-a-puerto-vallarta/',guide:'https://lucnsteveonleave.com/top-activites-puerto-vallarta/'},
+ {nom:'Guadalajara',id:2731,couleur:'#7b2d8b',trait:'La grande ville des mariachis, des tianguis et de Tlaquepaque.',img:'https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/09/media-generation-carte-guadalajara-v2-0-cbf15a51-7409-48fb-be22-77afc5efc9ef.webp?ssl=1',cal:'https://lucnsteveonleave.com/a-venir-a-guadalajara/',guide:'https://lucnsteveonleave.com/top-activites-guadalajara/'},
+ {nom:'Mérida',id:3503,couleur:'#d64570',trait:'La ville blanche du Yucatán : cenotes, flamants et soirées sur la plaza.',img:'https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/09/media-generation-carte-merida-v2-0-a34db968-2bdb-4219-bdae-2ce2458199d3.webp?ssl=1',cal:'https://lucnsteveonleave.com/a-venir-a-merida/',guide:'https://lucnsteveonleave.com/top-activites-merida/'},
+ {nom:'Québec',id:1683,couleur:'#0b4f6c',trait:'Le Vieux-Québec, les festivals d’hiver et l’été qui déborde de partout.',img:'https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/09/media-generation-carte-quebec-v3-0-fe01fb8a-f30f-4052-9572-696fac4c4930.webp?ssl=1',cal:'https://lucnsteveonleave.com/a-venir-au-quebec/',guide:'https://lucnsteveonleave.com/top-activites-quebec/'},
+ {nom:'Toronto',id:2088,couleur:'#2e7d4f',trait:'La grande ville des festivals, des îles et des quartiers qui changent de langue à chaque coin de rue.',img:'https://i0.wp.com/lucnsteveonleave.com/wp-content/uploads/2026/10/hero-toronto.webp?ssl=1',cal:'https://lucnsteveonleave.com/a-venir-a-toronto/',guide:'https://lucnsteveonleave.com/top-activites-toronto/'}
+];
+var MOIS=['janv.','févr.','mars','avr.','mai','juin','juill.','août','sept.','oct.','nov.','déc.'];
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function auj(){var d=new Date();return d.toISOString().slice(0,10)}
+function plusJours(n){var d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+var TOUS=[];
+function charger(v){
+ var url='https://public-api.wordpress.com/wp/v2/sites/257557353/pages/'+v.id+'?_fields=content';
+ return fetch(url).then(function(r){return r.json()}).then(function(d){
+  var c=d.content.rendered;
+  var m=c.match(/pv-fiches-json[^>]*>([\s\S]*?)<\/script>/);
+  var fiches=m?JSON.parse(m[1]):{};
+  var items=Object.keys(fiches).map(function(k){var it=fiches[k];it.cle=k;it.ville=v;return it});
+  v.items=items;v.count=items.length;return v;
+ }).catch(function(){v.items=[];v.count=0;return v});
+}
+function aVenir(v,jours){
+ var a=auj(),b=plusJours(jours);
+ return v.items.filter(function(it){return it.fin>=a&&it.fin<=b}).sort(function(x,y){return x.fin<y.fin?-1:1});
+}
+function rendreAgenda(jours){
+ var evts=[];
+ VILLES.forEach(function(v){aVenir(v,jours).slice(0,3).forEach(function(it){evts.push(it)})});
+ evts.sort(function(x,y){return x.fin<y.fin?-1:1});
+ evts=evts.slice(0,10);
+ var el=document.getElementById('agenda');
+ if(!evts.length){el.innerHTML='<p class="loading">Rien dans cette fenêtre, essaie plus large.</p>';return}
+ el.innerHTML=evts.map(function(it){
+  var p=it.fin.split('-');
+  return '<div class="evt"><div class="datebox" style="background:'+it.ville.couleur+'"><b>'+parseInt(p[2],10)+'</b><span>'+MOIS[parseInt(p[1],10)-1]+'</span></div>'
+  +'<div><h3><a href="'+it.ville.cal+'?fiche='+encodeURIComponent(it.cle)+'">'+esc(it.emoji||'📅')+' '+esc(it.titre)+'</a></h3><p>'+esc(it.dates)+(it.lieu?' · '+esc(it.lieu):'')+'</p></div>'
+  +'<span class="citytag" style="background:'+it.ville.couleur+'">'+esc(it.ville.nom)+'</span></div>';
+ }).join('');
+}
+function rendreVilles(){
+ document.getElementById('cities').innerHTML=VILLES.map(function(v){
+  var prochains=aVenir(v,31).slice(0,3);
+  return '<article class="postcard" style="--c:'+v.couleur+'"><img src="'+v.img+'" alt="'+esc(v.nom)+'" loading="lazy"><div class="pcbody">'
+  +'<h3>'+esc(v.nom)+'</h3><p class="trait">'+esc(v.trait)+'</p>'
+  +'<span class="count">📅 '+v.count+' événements au calendrier</span>'
+  +(prochains.length?'<ul class="next">'+prochains.map(function(it){return '<li><a href="'+v.cal+'?fiche='+encodeURIComponent(it.cle)+'">'+esc(it.titre)+'</a></li>'}).join('')+'</ul>':'')
+  +'<div class="pcbtns"><a class="btn" style="background:'+v.couleur+'" href="'+v.cal+'">📅 Calendrier</a><a class="btn ghost" href="'+v.guide+'">Guide →</a></div>'
+  +'</div></article>';
+ }).join('');
+ document.getElementById('footCal').innerHTML=VILLES.map(function(v){return '<a href="'+v.cal+'">'+esc(v.nom)+'</a>'}).join('<br>');
+}
+function rendreCoups(){
+ var choix=[],vus={};
+ VILLES.forEach(function(v){
+  var cand=aVenir(v,21).filter(function(it){return it.photo});
+  if(cand.length&&choix.length<4){choix.push(cand[0]);vus[cand[0].cle]=1}
+ });
+ if(choix.length<4){VILLES.forEach(function(v){aVenir(v,31).filter(function(it){return it.photo&&!vus[it.cle]}).forEach(function(it){if(choix.length<4)choix.push(it)})})}
+ var badges=['⭐ Choix de Luc','⭐ Choix de Steve','⭐ Choix de Luc','⭐ Choix de Steve'];
+ document.getElementById('posters').innerHTML=choix.map(function(it,i){
+  var p=it.fin.split('-');
+  return '<a class="poster" href="'+it.ville.cal+'?fiche='+encodeURIComponent(it.cle)+'"><span class="badge">'+badges[i]+'</span><img src="'+esc(it.photo)+'" alt="" loading="lazy"><div>'
+  +'<div class="bigdate">'+parseInt(p[2],10)+' '+MOIS[parseInt(p[1],10)-1]+'</div><h3>'+esc(it.titre)+'</h3><p>'+esc(it.ville.nom)+' · '+esc(it.dates)+'</p></div></a>';
+ }).join('');
+}
+Promise.all(VILLES.map(charger)).then(function(){
+ var total=VILLES.reduce(function(s,v){return s+v.count},0);
+ document.getElementById('totalEvents').textContent=total;
+ rendreAgenda(7);rendreVilles();rendreCoups();
+});
+document.getElementById('pills').addEventListener('click',function(e){
+ var b=e.target.closest('.pill');if(!b)return;
+ document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('on')});
+ b.classList.add('on');rendreAgenda(parseInt(b.dataset.days,10));
+});
+</script>
+</body>
+</html>
